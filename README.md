@@ -26,8 +26,10 @@ Inputs are pinned with [tack](https://github.com/manic-systems/tack) in
 `flake.lock`. The flake still works as usual (`nixos-rebuild --flake`,
 `nix build`); nix only reads the lock.
 
-- `tack update` moves every pin, or `tack update nixpkgs` just one. Every
-  host has `tack` installed (`programs.tack.enable`).
+- `just update` moves every pin, or `just update-input nixpkgs` just one.
+  Every host has tack v2 installed, from the `tack` pin.
+- `just` lists the other recipes: `switch`, `build <host>`, `upgrade` (pull
+  `tested-<host>` now), `check`, `fmt`.
 - The "Update tack pins" workflow does that daily and commits the lock; CI
   then promotes each host that builds to `tested-<host>` for autoUpgrade.
 - `.tack/default.nix` is tack's resolver, vendored under EUPL-1.2.

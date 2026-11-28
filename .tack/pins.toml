@@ -55,6 +55,12 @@ url     = "github:DuarteSantos8/openGym"
 follows = { devfmt = "devfmt", nixpkgs = "nixpkgs" }
 url     = "github:red-oxide/pressbox"
 
+# The tack CLI; nixpkgs only packages 1.0.x. Keeps its own nixpkgs so
+# cache.manic.systems has it prebuilt.
+[inputs.tack]
+tag = "v{version}"
+url = "github:manic-systems/tack"
+
 [inputs.sops-nix]
 follows = { nixpkgs = "nixpkgs" }
 url     = "github:Mic92/sops-nix"
