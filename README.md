@@ -1,6 +1,7 @@
-# nixos-config
+# ridgeline
 
-My personal NixOS configuration, managed as a Nix flake.
+My personal NixOS configuration, managed as a Nix flake. Every host is named
+after an Appalachian ridge, and this repo is the line that runs through them.
 
 ## Hosts
 
