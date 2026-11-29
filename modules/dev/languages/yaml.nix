@@ -6,7 +6,7 @@ _: {
         yaml-language-server
       ];
 
-      programs.nhx.languages = {
+      programs.helix.languages = {
         language = [
           {
             name = "yaml";

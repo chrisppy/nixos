@@ -8,7 +8,7 @@ _: {
         gdb
       ];
 
-      programs.nhx.languages = {
+      programs.helix.languages = {
         language = [
           {
             name = "c";

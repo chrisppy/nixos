@@ -8,7 +8,7 @@ _: {
         rustfmt
       ];
 
-      programs.nhx.languages = {
+      programs.helix.languages = {
         language = [
           {
             name = "rust";

@@ -7,7 +7,7 @@ _: {
         texlive.combined.scheme-small
       ];
 
-      programs.nhx.languages = {
+      programs.helix.languages = {
         language = [
           {
             name = "latex";

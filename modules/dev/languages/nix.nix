@@ -8,7 +8,7 @@ _: {
         nixfmt
       ];
 
-      programs.nhx.languages = {
+      programs.helix.languages = {
         language = [
           {
             name = "nix";

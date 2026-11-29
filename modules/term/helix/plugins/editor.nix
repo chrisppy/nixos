@@ -1,6 +1,6 @@
 _: {
   flake.modules.homeManager.base = {
-    programs.nhx.settings.editor = {
+    programs.helix.settings.editor = {
       bufferline = "always";
       color-modes = true;
       cursorline = true;

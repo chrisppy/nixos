@@ -7,7 +7,7 @@ _: {
         marksman
       ];
 
-      programs.nhx.languages = {
+      programs.helix.languages = {
         language = [
           {
             name = "markdown";

@@ -1,6 +1,6 @@
 _: {
   flake.modules.homeManager.dev = {
-    programs.nhx.languages = {
+    programs.helix.languages = {
       language = [
         {
           name = "xml";

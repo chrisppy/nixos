@@ -6,7 +6,7 @@ _: {
         taplo
       ];
 
-      programs.nhx.languages = {
+      programs.helix.languages = {
         language = [
           {
             name = "toml";
