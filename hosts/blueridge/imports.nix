@@ -15,9 +15,7 @@
       protonmail
       uefi
       zswap
-      zwave
 
-      home-assistant
       podman
     ];
   };
