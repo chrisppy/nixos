@@ -17,8 +17,7 @@ in
       host = config.networking.hostName;
       ntfy = config.services.ntfy-sh;
       # Talk to the local server directly when it runs here, so alerts don't depend on Caddy/DNS.
-      url =
-        if ntfy.enable then "http://${ntfy.settings.listen-http}" else "https://${mkDomain "ntfy"}";
+      url = if ntfy.enable then "http://${ntfy.settings.listen-http}" else "https://${mkDomain "ntfy"}";
       token = config.sops.placeholder.ntfy_alerts_token;
       envFile = config.sops.templates."ntfy-alerts-env".path;
 
@@ -272,8 +271,7 @@ in
         sops.templates."zed.rc".content = zedConf + ''
           ZED_NTFY_ACCESS_TOKEN="${token}"
         '';
-        environment.etc."zfs/zed.d/zed.rc".source =
-          lib.mkForce config.sops.templates."zed.rc".path;
+        environment.etc."zfs/zed.d/zed.rc".source = lib.mkForce config.sops.templates."zed.rc".path;
       })
     ];
 }
