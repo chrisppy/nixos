@@ -23,7 +23,7 @@
     nixosConfigurations = lib.flip lib.mapAttrs config.configurations.nixos (
       _name:
       { module }:
-      lib.nixosSystem {
+      inputs.nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
         modules = [ module ];
       }
