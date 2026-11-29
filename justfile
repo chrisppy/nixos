@@ -22,6 +22,10 @@ test:
 build target=host:
     nixos-rebuild build --flake .#{{ target }}
 
+# Build the installer ISO into result/iso/
+iso:
+    nix build .#iso
+
 # Pull this host's tested-<host> branch now, like the nightly autoUpgrade
 upgrade:
     sudo systemctl start nixos-upgrade.service
