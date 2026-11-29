@@ -6,6 +6,7 @@
       caddy
       design
       greetd
+      home-assistant
       intel-arc
       libation
       media
@@ -16,9 +17,6 @@
       uefi
       zswap
       zwave
-
-      home-assistant
-      podman
     ];
   };
 }
