@@ -13,7 +13,12 @@ let
 in
 {
   flake.modules = {
-    nixos.base = noStylixToolkits;
+    nixos.base = noStylixToolkits // {
+      # Stylix's gtk target used to turn this on. Home Manager writes dconf
+      # settings on every host (Stylix's gnome target), and activation fails
+      # with "name is not activatable" without the dconf D-Bus service.
+      programs.dconf.enable = true;
+    };
     homeManager.base = noStylixToolkits;
 
     nixos.pc =
