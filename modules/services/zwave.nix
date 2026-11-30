@@ -32,7 +32,7 @@ in
           npmDeps = unstable.fetchNpmDeps {
             name = "zwave-js-server-${version}-npm-deps";
             inherit src;
-            hash = unstable.lib.fakeHash;
+            hash = "sha256-BirJSLT6HbdD78RmS1Vyq+g4j0x4K8nKEdWeGDz+L3k=";
           };
         }
       );
