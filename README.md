@@ -11,6 +11,18 @@ after an Appalachian ridge, and this repo is the line that runs through them.
 | sideling | x86_64-linux |
 | smoky | x86_64-linux |
 
+## Installer ISO
+
+`just iso` (or `nix build .#iso`) builds a minimal installer at `result/iso/`.
+It boots into my user with base's shell, ssh key, nix settings and caches, plus
+ZFS, bcachefs, disko, nixos-facter and tack, and carries this checkout at
+`/etc/ridgeline`. To set up a host from it:
+
+```sh
+sudo nixos-facter -o facter.json  # hardware report for hosts/<host>/facter.json
+sudo disko-install --flake /etc/ridgeline#<host> --disk main /dev/<disk>
+```
+
 ## Structure
 
 ```
