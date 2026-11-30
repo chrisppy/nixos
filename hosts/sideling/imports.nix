@@ -13,11 +13,13 @@
 
       # Services
       audiobookshelf
+      home-assistant
       jellyfin
       mealie
       ntfy
       ntfy-alerts
       pressbox
+      zwave
     ];
   };
 }

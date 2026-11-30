@@ -6,7 +6,6 @@
       caddy
       design
       greetd
-      home-assistant
       intel-arc
       libation
       media
@@ -16,7 +15,6 @@
       protonmail
       uefi
       zswap
-      zwave
     ];
   };
 }
