@@ -64,6 +64,15 @@ in
 
       # Unstable's module dropped openFirewall; keep the port open as before.
       networking.firewall.allowedTCPPorts = [ port ];
+      # HomeKit bridges set up in the UI start at 21064 and take one port
+      # each (bridges, and accessories paired on their own like locks or
+      # TVs); openFirewallForComponents only opens the YAML default, 21063.
+      networking.firewall.allowedTCPPortRanges = [
+        {
+          from = 21063;
+          to = 21070;
+        }
+      ];
 
       # The bluetooth integration talks to BlueZ over D-Bus.
       hardware.bluetooth.enable = true;
