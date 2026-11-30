@@ -10,6 +10,11 @@ in
       unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
     in
     {
+      # Run unstable's module with unstable's package: they change together
+      # (3.31 moved libexec/init_db), and 26.05's module can't start it.
+      disabledModules = [ "services/web-apps/mealie.nix" ];
+      imports = [ "${inputs.nixpkgs-unstable}/nixos/modules/services/web-apps/mealie.nix" ];
+
       sops = {
         secrets.mealie_secret_key = { };
         templates."mealie-env" = {
