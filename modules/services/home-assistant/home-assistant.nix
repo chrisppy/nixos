@@ -25,6 +25,9 @@ in
         home-assistant = {
           enable = true;
           package = unstable.home-assistant;
+          # Opens what extraComponents need: TCP 21063 and UDP 5353 (mDNS)
+          # for the HomeKit Bridge.
+          openFirewallForComponents = true;
           # Integrations whose Python deps get baked into the package.
           # Anything set up through the UI also needs its domain here.
           extraComponents = [
@@ -35,6 +38,7 @@ in
             "default_config"
             "go2rtc"
             "google_translate"
+            "homekit"
             "hue"
             "ipp"
             "isal"
