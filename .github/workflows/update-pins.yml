@@ -44,8 +44,17 @@ jobs:
       - name: Update pins
         run: nix run github:manic-systems/tack/v2.0.0 -- update
 
-      - name: Check the flake still evaluates
-        run: nix flake check --no-build
+      # Evaluate every host rather than `nix flake check --no-build`: hosts read
+      # files built during evaluation (e.g. birdland's theme yaml), which
+      # --no-build refuses. CI builds them after this commits.
+      - name: Check every host still evaluates
+        run: |
+          for host in $(nix eval --json .#nixosConfigurations --apply builtins.attrNames | jq -r '.[]'); do
+            echo "::group::$host"
+            nix eval --raw ".#nixosConfigurations.$host.config.system.build.toplevel.drvPath"
+            echo
+            echo "::endgroup::"
+          done
 
       - name: Commit and push
         run: |
