@@ -1,6 +1,6 @@
 { config, inputs, ... }:
 let
-  inherit (config.flake.lib) mkVHost;
+  inherit (config.flake.lib) mkDomain mkVHost;
 in
 {
   flake.modules.nixos.home-assistant =
@@ -16,7 +16,8 @@ in
         home-assistant = {
           enable = true;
           package = unstable.home-assistant;
-          openFirewall = true;
+          # Only Caddy reaches it (see http.server_host).
+          openFirewall = false;
 
           # Integrations whose Python deps get baked into the package.
           # Anything set up through the UI also needs its domain here.
@@ -42,10 +43,19 @@ in
 
           config = {
             default_config = { };
-            homeassistant.time_zone = config.time.timeZone;
+            homeassistant = {
+              time_zone = config.time.timeZone;
+              # Links, notifications and the mobile app use this.
+              external_url = "https://${mkDomain "ha"}";
+            };
 
             # Caddy proxies ha.palmerlife.online to localhost.
             http = {
+              # Listen on loopback only, so all access goes through Caddy's TLS.
+              server_host = [
+                "127.0.0.1"
+                "::1"
+              ];
               use_x_forwarded_for = true;
               trusted_proxies = [
                 "127.0.0.1"
