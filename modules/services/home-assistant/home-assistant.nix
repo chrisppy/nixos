@@ -9,15 +9,22 @@ in
       # Track unstable: stable lags months behind upstream, and moving
       # Home Assistant backwards can break the schemas in .storage.
       unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-      cfg = config.services.home-assistant;
+      # HA's frontend port. Since 2026.11 its HTTP settings live in the UI
+      # (Settings > System > Network), migrated from the old `http:` YAML.
+      port = 8123;
     in
     {
+      # Run unstable's module with unstable's package: 26.05's module always
+      # writes an `http:` block, which HA 2026.11 ignores (and 2027.2 drops).
+      disabledModules = [ "services/home-automation/home-assistant.nix" ];
+      imports = [
+        "${inputs.nixpkgs-unstable}/nixos/modules/services/home-automation/home-assistant.nix"
+      ];
+
       services = {
         home-assistant = {
           enable = true;
           package = unstable.home-assistant;
-          openFirewall = true;
-
           # Integrations whose Python deps get baked into the package.
           # Anything set up through the UI also needs its domain here.
           extraComponents = [
@@ -43,20 +50,16 @@ in
           config = {
             default_config = { };
             homeassistant.time_zone = config.time.timeZone;
-
-            # Caddy proxies ha.palmerlife.online to localhost.
-            http = {
-              use_x_forwarded_for = true;
-              trusted_proxies = [
-                "127.0.0.1"
-                "::1"
-              ];
-            };
           };
         };
 
-        caddy.virtualHosts = mkVHost "ha" cfg.config.http.server_port;
+        # Caddy proxies ha.palmerlife.online to localhost. Trusting its
+        # X-Forwarded-For is now set in the UI (migrated from the old YAML).
+        caddy.virtualHosts = mkVHost "ha" port;
       };
+
+      # Unstable's module dropped openFirewall; keep the port open as before.
+      networking.firewall.allowedTCPPorts = [ port ];
 
       # The bluetooth integration talks to BlueZ over D-Bus.
       hardware.bluetooth.enable = true;
