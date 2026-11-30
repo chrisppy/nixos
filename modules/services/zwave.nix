@@ -17,29 +17,25 @@ in
       cfgFile = "zwave-js-keys.json";
       unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 
-      # overlay = final: prev: {
-      #   zwave-js-server = prev.zwave-js-server.overrideAttrs (_old: rec {
-      #     version = "3.10.0";
-
-      #     src = prev.fetchFromGitHub {
-      #       owner = "zwave-js";
-      #       repo = "zwave-js-server";
-      #       rev = version;
-      #       hash = "sha256-4gyELYM457g0Fam4651nj6Jt7WWI4ldV/2n+ofjRqoc=";
-      #     };
-
-      #     npmDeps = final.fetchNpmDeps {
-      #       name = "zwave-js-server-${version}-npm-deps";
-      #       inherit src;
-      #       hash = "sha256-R4wZrQS5/9ll2tFrDqijfHyj+S8SaAb9jhzEw09gpq8=";
-      #     };
-      #   });
-      # };
-
-      # unstable = import inputs.nixpkgs-unstable {
-      #   system = pkgs.stdenv.hostPlatform.system;
-      #   overlays = [ overlay ];
-      # };
+      # Home Assistant 2026.11 (zwave-js-server-python 0.75) needs server
+      # schema 52; nixpkgs-unstable still ships 3.11.0 (schema 51). Drop this
+      # once unstable has 3.12.0 or newer.
+      zwave-js-server = unstable.zwave-js-server.overrideAttrs (
+        _old: rec {
+          version = "3.12.0";
+          src = unstable.fetchFromGitHub {
+            owner = "zwave-js";
+            repo = "zwave-js-server";
+            rev = version;
+            hash = "sha256-jhHeQfWtDPEnSdA9/s6p04f++3JHMeC/AWsGNgWpv9o=";
+          };
+          npmDeps = unstable.fetchNpmDeps {
+            name = "zwave-js-server-${version}-npm-deps";
+            inherit src;
+            hash = "sha256-BirJSLT6HbdD78RmS1Vyq+g4j0x4K8nKEdWeGDz+L3k=";
+          };
+        }
+      );
     in
     {
       users.groups.uucp.members = [
@@ -70,7 +66,7 @@ in
 
       services.zwave-js = {
         enable = true;
-        package = unstable.zwave-js-server;
+        package = zwave-js-server;
         port = 3000;
         secretsConfigFile = config.sops.templates.${cfgFile}.path;
         serialPort = "/dev/serial/by-id/usb-Nabu_Casa_ZWA-2_80B54EE5E558-if00";
