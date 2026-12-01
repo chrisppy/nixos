@@ -1,6 +1,7 @@
 _: {
-  flake.modules.homeManager.dev = {
-    programs.helix.languages = {
+  # Helix's side, in the wrapped hx (modules/term/helix).
+  flake.modules.nixos.pc = {
+    programs.rebar.languages = {
       language = [
         {
           name = "xml";

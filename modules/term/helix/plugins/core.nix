@@ -1,13 +1,11 @@
 { inputs, ... }:
 {
-  flake.modules.homeManager.base =
+  flake.modules.nixos.base =
     { lib, pkgs, ... }:
     {
       _module.args.steelPlugins = inputs.rebar.lib.steelPlugins pkgs;
 
-      stylix.targets.helix.enable = true;
-
-      # Sets up programs.helix with steelix. The plugin files next to this one
+      # A wrapped steelix for every user. The plugin files next to this one
       # add their plugins and their part of init.scm.
       programs.rebar = {
         enable = true;
@@ -20,10 +18,8 @@
           (require "helix/commands.scm")
           (require "helix/components.scm")
         '';
-      };
 
-      # Steel's language server, for init.scm and the plugins.
-      programs.helix = {
+        # Steel's language server, for init.scm and the plugins.
         extraPackages = [ pkgs.steel-language-server ];
         languages = {
           language-server.steel-language-server.command = "steel-language-server";

@@ -1,24 +1,31 @@
 _: {
-  flake.modules.homeManager.dev =
-    { lib, pkgs, ... }:
-    {
-      home.packages = with pkgs; [
-        yaml-language-server
-      ];
-
-      programs.helix.languages = {
-        language = [
-          {
-            name = "yaml";
-            auto-format = true;
-          }
+  flake.modules = {
+    homeManager.dev =
+      { pkgs, ... }:
+      {
+        home.packages = with pkgs; [
+          yaml-language-server
         ];
-        language-server = {
-          yaml-language-server = {
-            command = lib.getExe pkgs.yaml-language-server;
-            args = [ "--stdio" ];
+      };
+
+    # Helix's side, in the wrapped hx (modules/term/helix).
+    nixos.pc =
+      { lib, pkgs, ... }:
+      {
+        programs.rebar.languages = {
+          language = [
+            {
+              name = "yaml";
+              auto-format = true;
+            }
+          ];
+          language-server = {
+            yaml-language-server = {
+              command = lib.getExe pkgs.yaml-language-server;
+              args = [ "--stdio" ];
+            };
           };
         };
       };
-    };
+  };
 }

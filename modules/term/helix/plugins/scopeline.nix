@@ -1,5 +1,5 @@
 _: {
-  flake.modules.homeManager.base =
+  flake.modules.nixos.base =
     { steelPlugins, ... }:
     {
       programs.rebar = {
