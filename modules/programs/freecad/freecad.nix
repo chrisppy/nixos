@@ -2,7 +2,7 @@ _: {
   flake.modules.nixos.design.programs.freecad = {
     enable = true;
     plugins = {
-      fasteners = true;
+      fasteners = false;
       history = true;
       sheet-metal = false;
     };
