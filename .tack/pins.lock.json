@@ -129,9 +129,9 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "rebar",
-    "rev": "7c02cb7dccdd712272a4ea6c86310e40d116ea97",
-    "narHash": "sha256-EZ3cQA8iSnUQmPlO9fM/8VkCNm2Zwcu+NPDh8OV5sHg=",
-    "lastModified": 1796125703,
+    "rev": "c13d71f2087111321e99f0936a8c2bc2f241c54b",
+    "narHash": "sha256-GcIVGhuo5ZZOZVSqiimosR8HscNFvazMVjcYHodOOFg=",
+    "lastModified": 1796126134,
     "public": true
   },
   "sops-nix": {
