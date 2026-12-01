@@ -4,7 +4,7 @@ _: {
     plugins = {
       fasteners = true;
       history = true;
-      sheet-metal = true;
+      sheet-metal = false;
     };
     pythons = [
       (
