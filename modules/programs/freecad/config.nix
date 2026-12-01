@@ -1,7 +1,8 @@
-# Seeds for ~/.config/FreeCAD/{user,system}.cfg, rendered to XML by
-# freecad-flake. The wrapper copies each one only when that file doesn't
-# exist yet, so FreeCAD keeps its own changes. Only settings that differ from
-# FreeCAD's defaults; FreeCAD fills in the rest.
+# ~/.config/FreeCAD/{user,system}.cfg, rendered to XML by freecad-flake.
+# With cfgMode = "merge", every launch writes these values into the existing
+# files and keeps everything else (recent files, window layout, anything else
+# changed in FreeCAD). Only settings that differ from FreeCAD's defaults;
+# FreeCAD fills in the rest.
 { lib, ... }:
 let
   list = lib.concatStringsSep ",";
@@ -9,6 +10,8 @@ let
 in
 {
   flake.modules.nixos.design.programs.freecad = {
+    cfgMode = "merge";
+
     userCfg = {
       BaseApp = {
         Preferences = {

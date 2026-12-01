@@ -57,9 +57,9 @@
     "type": "github",
     "owner": "chrisppy",
     "repo": "freecad-flake",
-    "rev": "82e35b44ee9656a4c5d56d272865c485d70b0248",
-    "narHash": "sha256-bsD7iPV6IqEKOp/2dfXxmEgxOX0Q6WMCE1Bxvnc9Z1Y=",
-    "lastModified": 1796154923,
+    "rev": "24c819a2a112a84c5189e016583abf2aad357089",
+    "narHash": "sha256-vP/POmCEMnzVktcrT8UUW3aM0/Dc7u2Y344TlN/lrzE=",
+    "lastModified": 1796155710,
     "public": true
   },
   "home-manager": {
