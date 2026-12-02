@@ -10,12 +10,7 @@ _: {
     };
 
     homeManager.niri =
-      {
-        config,
-        lib,
-        pkgs,
-        ...
-      }:
+      { lib, pkgs, ... }:
       {
         wayland.windowManager.niri = {
           enable = true;
@@ -34,10 +29,8 @@ _: {
                 (lib.getExe' pkgs.tailscale "tailscale")
                 "systray"
               ]
-            ]
-            ++ lib.optionals config.programs.discord.enable [
               [
-                (lib.getExe config.programs.discord.package)
+                (lib.getExe pkgs.discord)
                 "--start-minimized"
               ]
             ];
