@@ -9,7 +9,7 @@ _: {
         ];
       };
 
-    # Helix's side, in the wrapped hx (modules/term/helix).
+    # Helix's side, in the wrapped hx (modules/features/helix).
     nixos.pc =
       { lib, pkgs, ... }:
       {

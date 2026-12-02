@@ -17,10 +17,9 @@
         };
     in
     inputs.devfmt.lib.mkFlake { inherit inputs; } {
-      imports = [
-        (inputs.devfmt.lib.importTree ./modules)
-        (inputs.devfmt.lib.importTree ./hosts)
-      ];
+      # modules/hosts: one folder per host; modules/features: everything a host
+      # can import; modules/meta: the flake's own plumbing.
+      imports = [ (inputs.devfmt.lib.importTree ./modules) ];
 
       _module.args = {
         rootPath = ./.;

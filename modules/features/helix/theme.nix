@@ -5,7 +5,7 @@ let
 in
 {
   # Helix's colors come from base24-themes, baked into the wrapped hx
-  # (modules/term/helix), rather than Stylix's Home Manager target.
+  # (modules/features/helix), rather than Stylix's Home Manager target.
   flake.modules.nixos.base =
     { config, ... }:
     {

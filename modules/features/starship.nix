@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   # A wrapped starship with its starship.toml in the store, colored from
-  # base24-themes. fish starts it (modules/term/fish.nix).
+  # base24-themes. fish starts it (modules/features/fish.nix).
   flake.modules.nixos.base =
     { config, lib, ... }:
     {

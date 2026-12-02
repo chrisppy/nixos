@@ -4,26 +4,30 @@ _: {
       { pkgs, ... }:
       {
         home.packages = with pkgs; [
-          yaml-language-server
+          clang
+          clang-tools
+          gdb
         ];
       };
 
-    # Helix's side, in the wrapped hx (modules/term/helix).
+    # Helix's side, in the wrapped hx (modules/features/helix).
     nixos.pc =
       { lib, pkgs, ... }:
       {
         programs.rebar.languages = {
           language = [
             {
-              name = "yaml";
+              name = "c";
+              auto-format = true;
+            }
+            {
+              name = "cpp";
               auto-format = true;
             }
           ];
+
           language-server = {
-            yaml-language-server = {
-              command = lib.getExe pkgs.yaml-language-server;
-              args = [ "--stdio" ];
-            };
+            clangd.command = lib.getExe' pkgs.clang-tools "clangd";
           };
         };
       };
