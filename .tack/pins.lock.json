@@ -21,27 +21,27 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "base24-themes",
-    "rev": "d224793f60a8e0031e70ca9fd0177e7c4187fc8a",
-    "narHash": "sha256-F4lrZDGxqvOjPqXvawGw+GykE0gxdyapPH02Ruqm8E8=",
-    "lastModified": 1796031590,
+    "rev": "5b77270346871437c7de976545014e8fc70fc033",
+    "narHash": "sha256-2vcNzEsYXUIhLvSYpUa1fIV22bBlH4B/9hoqMGarDqY=",
+    "lastModified": 1796215942,
     "public": true
   },
   "birdland": {
     "type": "github",
     "owner": "red-oxide",
     "repo": "birdland",
-    "rev": "34bcd9d924bc0bb93d4820c4f18680c1ee71393c",
-    "narHash": "sha256-c3sQQ+m2EsrURHtjOEgPv/c/3b8UNggrA1cMVjaE2NI=",
-    "lastModified": 1796037454,
+    "rev": "0d02f9cf1a6c0f21dff451312a709715182e2900",
+    "narHash": "sha256-Kc56lB3TohYW4ET9jkdNQyoOj4PZtwxow8nSzSGXVHU=",
+    "lastModified": 1796147560,
     "public": true
   },
   "devfmt": {
     "type": "github",
     "owner": "red-oxide",
     "repo": "devfmt",
-    "rev": "85f279fbf79bec3200de7d8e995b27e47d324ab4",
-    "narHash": "sha256-djxYZEzX/7kQw7VltPGOMUQcqUQTcCFH5J49VN3kGKQ=",
-    "lastModified": 1796025415,
+    "rev": "5e223a7aef9c572bb5a3bacbaecf421bf19c5f78",
+    "narHash": "sha256-SuOZEs9bJIPIeMp5a6WQRtVjCkOY2jCGjLliYefompw=",
+    "lastModified": 1796156640,
     "public": true
   },
   "disko": {
@@ -66,9 +66,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "6480d7d8533b88c78cc6dcda395ab89cd546e450",
-    "narHash": "sha256-XYoMPsqRFZ6jOaYI1KAAu8fzqif4tkCX8mhEKrViDXQ=",
-    "lastModified": 1795325060,
+    "rev": "8427ce843886296bcba163ed3c6ed4368a676362",
+    "narHash": "sha256-x/SIRUpSU0EhjeubHPUexVVUCHiPXn2sgLF+W106x8M=",
+    "lastModified": 1796054176,
     "public": true
   },
   "niri-nix": {
@@ -84,9 +84,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "9aa1957a97793db1ac0df0b9f6a9d1da286a24f9",
-    "narHash": "sha256-n1a5xx+EsopmJXtW7iCKm/ZdWxndx4FJT8ZFpGbvkXo=",
-    "lastModified": 1795963614,
+    "rev": "8c5f4a7eea85fbc561588082cbc4da65305f3cda",
+    "narHash": "sha256-1y2szwdr6vwZPJjJIPUh8pK+OFvCTaKpjpRpqIEb+dA=",
+    "lastModified": 1796098639,
     "public": true
   },
   "nixpkgs-kernel": {
@@ -102,9 +102,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
-    "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
-    "lastModified": 1795911899,
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+    "lastModified": 1796087880,
     "public": true
   },
   "opengym": {
@@ -120,18 +120,18 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "pressbox",
-    "rev": "13816f9d8d768ec60b2ab7e73a62e76246174d99",
-    "narHash": "sha256-XHtsYUSW7M8/dQOwICYoXa+Br6aDVkPa0S9a54f7RMg=",
-    "lastModified": 1796037402,
+    "rev": "e764db5b17a3ddeca96ec89ca069f68b924f09e7",
+    "narHash": "sha256-2balJ1icCrOZd9//6IKJ/kfJ2PPhhONfOe6mgmaS79g=",
+    "lastModified": 1796215914,
     "public": true
   },
   "rebar": {
     "type": "github",
     "owner": "red-oxide",
     "repo": "rebar",
-    "rev": "c13d71f2087111321e99f0936a8c2bc2f241c54b",
-    "narHash": "sha256-GcIVGhuo5ZZOZVSqiimosR8HscNFvazMVjcYHodOOFg=",
-    "lastModified": 1796126134,
+    "rev": "020f1e5f7498b758cdb97a1fb7dd315bf07e9294",
+    "narHash": "sha256-+hsYX5qVWJTO7jAe/+qaKmHG13Lw8g+MYzyr2SNqxkc=",
+    "lastModified": 1796129040,
     "public": true
   },
   "sops-nix": {
