@@ -1,30 +1,27 @@
 { inputs, ... }:
 {
   flake.modules = {
-    homeManager = {
-      base =
-        { pkgs, ... }:
-        {
-          home.packages = with pkgs; [
-            kitty.terminfo
-          ];
-        };
-      gui =
-        { pkgs, ... }:
-        {
-          home.packages = [ pkgs.xterm ];
-        };
-    };
+    # kitty's terminfo everywhere, so a kitty session over ssh works on any
+    # host (sideling included). NixOS puts the system profile's terminfo on
+    # TERMINFO_DIRS.
+    nixos.base =
+      { pkgs, ... }:
+      {
+        environment.systemPackages = [ pkgs.kitty.terminfo ];
+      };
 
     # A wrapped kitty with its kitty.conf in the store, colored from
     # base24-themes. The font and opacity still come from Stylix's settings.
     nixos.pc =
-      { config, ... }:
+      { config, pkgs, ... }:
       let
         inherit (config.stylix) fonts opacity;
       in
       {
         imports = [ inputs.nix-wrapper-modules.nixosModules.kitty ];
+
+        # A fallback X terminal for XWayland apps that insist on one.
+        environment.systemPackages = [ pkgs.xterm ];
 
         wrappers.kitty = {
           enable = true;
