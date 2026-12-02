@@ -123,16 +123,21 @@ in
         caddy.virtualHosts = mkVHost name port;
       };
     };
-    homeManager = {
-      pressbox-clients = {
-        imports = [ inputs.pressbox.homeManagerModules.default ];
-        programs.pressbox = {
-          enable = true;
-          server = "https://${mkDomain name}";
-          tui.enable = true;
-          desktop.enable = true;
-        };
+    # The clients, as pressbox's wrappers with the server baked in. Podcasts
+    # play in `mpv` from the PATH: the wrapped one (modules/features/mpv.nix).
+    nixos.pc =
+      { pkgs, ... }:
+      let
+        server = "https://${mkDomain name}";
+      in
+      {
+        environment.systemPackages = map (client: client.wrap { inherit pkgs server; }) (
+          with inputs.pressbox.wrappers;
+          [
+            pressbox
+            pressbox-iced
+          ]
+        );
       };
-    };
   };
 }

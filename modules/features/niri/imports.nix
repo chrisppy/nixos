@@ -1,4 +1,4 @@
-{ inputs, config, ... }:
+{ inputs, ... }:
 {
   flake.modules = {
     nixos.niri = {
@@ -9,8 +9,7 @@
         inputs.niri-nix.overlays.niri-nix
       ];
     };
-    homeManager.niri.imports = with config.flake.modules.homeManager; [
-      birdland
+    homeManager.niri.imports = [
       inputs.niri-nix.homeModules.default
       inputs.niri-nix.homeModules.stylix
     ];

@@ -21,18 +21,18 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "base24-themes",
-    "rev": "1d08d7e638f96d7bd4fd5bbc3d4ecd4329e5d607",
-    "narHash": "sha256-Mtoub/1QGNf2gVi1o3ARrPhYAfMKhUjmgJ7xfLrUOks=",
-    "lastModified": 1796226050,
+    "rev": "9c263f30e9682e6f4b10021312ecb041fa97e281",
+    "narHash": "sha256-DKqQyBS4IgZORFdG064+h5jyJVurJ0sTbo6zIU5x41g=",
+    "lastModified": 1796228323,
     "public": true
   },
   "birdland": {
     "type": "github",
     "owner": "red-oxide",
     "repo": "birdland",
-    "rev": "0d02f9cf1a6c0f21dff451312a709715182e2900",
-    "narHash": "sha256-Kc56lB3TohYW4ET9jkdNQyoOj4PZtwxow8nSzSGXVHU=",
-    "lastModified": 1796147560,
+    "rev": "ef28ae900b0b838ed69110e33f7b20d8714a0ac1",
+    "narHash": "sha256-ABhDzTFr6im5K+0wCfikzZmrsszpI4afcMfR0WH4ecg=",
+    "lastModified": 1796230442,
     "public": true
   },
   "devfmt": {
