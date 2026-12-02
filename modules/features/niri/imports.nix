@@ -12,7 +12,7 @@
       ];
 
       # The wrapper's package is the overlay's niri. Colors (focus ring,
-      # borders, tabs) come from base24-themes, as Stylix's niri module did.
+      # borders, tabs) come from base24-themes.
       wrappers.niri = {
         imports = [ inputs.base24-themes.wrapperModules.niri ];
         base24 = { inherit (config.base24) theme; };

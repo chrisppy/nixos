@@ -67,7 +67,3 @@ url = "github:manic-systems/tack"
 [inputs.sops-nix]
 follows = { nixpkgs = "nixpkgs" }
 url     = "github:Mic92/sops-nix"
-
-[inputs.stylix]
-follows = { nixpkgs = "nixpkgs" }
-url     = "github:danth/stylix/release-26.05"

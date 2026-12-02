@@ -37,7 +37,5 @@
         less = "bat --paging=always";
         more = "bat --paging=always";
       };
-
-      home-manager.sharedModules = [ { stylix.targets.bat.enable = false; } ];
     };
 }

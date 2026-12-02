@@ -44,7 +44,5 @@
           };
         };
       };
-
-      home-manager.sharedModules = [ { stylix.targets.starship.enable = false; } ];
     };
 }

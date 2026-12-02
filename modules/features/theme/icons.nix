@@ -1,14 +1,10 @@
 _: {
   flake.modules.nixos.base =
+    { pkgs, ... }:
     {
-      pkgs,
-      ...
-    }:
-    {
-      stylix.icons = {
-        enable = true;
+      ridgeline.theme.icons = {
         package = pkgs.yaru-theme;
-        dark = "Yaru-sage";
+        name = "Yaru-sage";
       };
     };
 }
