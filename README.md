@@ -19,17 +19,24 @@ ZFS, bcachefs, disko, nixos-facter and tack, and carries this checkout at
 `/etc/ridgeline`. To set up a host from it:
 
 ```sh
-sudo nixos-facter -o facter.json  # hardware report for hosts/<host>/facter.json
+sudo nixos-facter -o facter.json  # hardware report for modules/hosts/<host>/facter.json
 sudo disko-install --flake /etc/ridgeline#<host> --disk main /dev/<disk>
 ```
 
 ## Structure
 
 ```
-hosts/      per-host configuration
-modules/    shared NixOS and home-manager modules
-secrets/    sops-nix encrypted secrets
+modules/
+  hosts/      one folder per host: host.nix, imports.nix, disks, network, facter.json
+  features/   everything a host can import, one file (or folder) per feature
+  meta/       the flake's own plumbing: configurations, owner, lib, devshell
+secrets/      sops-nix encrypted secrets
 ```
+
+Every `.nix` file under `modules/` is imported (flake-parts, via devfmt's
+`importTree`). A feature adds to the NixOS and Home Manager classes it needs
+(`flake.modules.nixos.<class>`, `flake.modules.homeManager.<class>`), and a
+host's `imports.nix` picks classes.
 
 ## Inputs
 
