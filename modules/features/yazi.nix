@@ -1,13 +1,20 @@
-_: {
-  flake.modules.homeManager.base =
-    { pkgs, ... }:
+{ inputs, ... }:
+{
+  # A wrapped yazi with its config, plugins and base24 theme in the store.
+  # fish's `y` function (modules/features/fish.nix) runs it.
+  flake.modules.nixos.base =
+    { config, pkgs, ... }:
     {
-      programs.yazi = {
+      imports = [ inputs.nix-wrapper-modules.nixosModules.yazi ];
+
+      wrappers.yazi = {
         enable = true;
+        imports = [ inputs.base24-themes.wrapperModules.yazi ];
+        base24 = { inherit (config.base24) theme; };
         plugins = {
           inherit (pkgs.yaziPlugins) git;
         };
-        settings.manager = {
+        settings.yazi.mgr = {
           show_hidden = false;
           show_symlink = true;
           sort_by = "natural";
@@ -16,5 +23,7 @@ _: {
           sort_reverse = false;
         };
       };
+
+      home-manager.sharedModules = [ { stylix.targets.yazi.enable = false; } ];
     };
 }

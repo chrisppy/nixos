@@ -1,9 +1,17 @@
-{ inputs, ... }: {
+{ inputs, ... }:
+let
+  # Both classes below use the module; the key keeps it imported once.
+  birdland = {
+    key = "birdland";
+    imports = [ inputs.birdland.nixosModules.default ];
+  };
+in
+{
   flake.modules = {
     nixos.greetd =
       { pkgs, ... }:
       {
-        imports = [ inputs.birdland.nixosModules.default ];
+        imports = [ birdland ];
 
         programs.birdland.gate = {
           enable = true;
@@ -15,15 +23,17 @@
           };
         };
       };
-    homeManager.birdland =
+    # The suite, its apps installed as wrappers with these settings baked in
+    # and run as systemd user units in the graphical session.
+    nixos.niri =
       {
+        config,
         lib,
-        osConfig,
         pkgs,
         ...
       }:
       {
-        imports = [ inputs.birdland.homeManagerModules.default ];
+        imports = [ birdland ];
         programs.birdland = {
           enable = true;
           systemd.enable = true;
@@ -39,7 +49,7 @@
             units = "imperial";
             clock.format = "HH:mm";
             date.format = "MMM dd";
-            feeds.command = "${lib.getExe' osConfig.wrappers.kitty.wrapper "kitty"} --class pressbox -e pressbox";
+            feeds.command = "${lib.getExe' config.wrappers.kitty.wrapper "kitty"} --class pressbox -e pressbox";
             weather = {
               latitude = 39.41;
               longitude = -77.29;
