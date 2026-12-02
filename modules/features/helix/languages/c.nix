@@ -1,19 +1,17 @@
 _: {
   flake.modules = {
-    homeManager.dev =
-      { pkgs, ... }:
+    # The language on pc hosts: its toolchain on the system, and its Helix
+    # setup in the wrapped hx (modules/features/helix).
+    nixos.pc =
+      { lib, pkgs, ... }:
       {
-        home.packages = with pkgs; [
+        # Toolchain, for the shell too.
+        environment.systemPackages = with pkgs; [
           clang
           clang-tools
           gdb
         ];
-      };
 
-    # Helix's side, in the wrapped hx (modules/features/helix).
-    nixos.pc =
-      { lib, pkgs, ... }:
-      {
         programs.rebar.languages = {
           language = [
             {

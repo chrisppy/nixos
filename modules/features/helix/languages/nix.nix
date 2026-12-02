@@ -1,26 +1,30 @@
 _: {
   flake.modules = {
-    homeManager.dev =
+    # The language on pc hosts: its toolchain on the system, and its Helix
+    # setup in the wrapped hx (modules/features/helix).
+    nixos.pc =
       { pkgs, ... }:
       {
-        home.packages = with pkgs; [
-          nil
-          nixd
+        # Toolchain, for the shell too.
+        environment.systemPackages = with pkgs; [
           nixfmt
         ];
-      };
 
-    # Helix's side, in the wrapped hx (modules/features/helix).
-    nixos.pc = {
-      programs.rebar.languages = {
-        language = [
-          {
-            name = "nix";
-            auto-format = true;
-            formatter.command = "nixfmt";
-          }
+        # Only hx needs these: on its PATH alone.
+        programs.rebar.extraPackages = with pkgs; [
+          nil
+          nixd
         ];
+
+        programs.rebar.languages = {
+          language = [
+            {
+              name = "nix";
+              auto-format = true;
+              formatter.command = "nixfmt";
+            }
+          ];
+        };
       };
-    };
   };
 }

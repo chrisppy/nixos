@@ -1,19 +1,21 @@
 _: {
   flake.modules = {
-    homeManager.dev =
-      { pkgs, ... }:
-      {
-        home.packages = with pkgs; [
-          go
-          gopls
-          gotools
-        ];
-      };
-
-    # Helix's side, in the wrapped hx (modules/features/helix).
+    # The language on pc hosts: its toolchain on the system, and its Helix
+    # setup in the wrapped hx (modules/features/helix).
     nixos.pc =
       { lib, pkgs, ... }:
       {
+        # Toolchain, for the shell too.
+        environment.systemPackages = with pkgs; [
+          go
+          gotools
+        ];
+
+        # Only hx needs these: on its PATH alone.
+        programs.rebar.extraPackages = with pkgs; [
+          gopls
+        ];
+
         programs.rebar.languages = {
           language = [
             {
