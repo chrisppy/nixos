@@ -4,10 +4,8 @@ let
 in
 {
   # A wrapped fish as everyone's shell, colored from base24-themes. It still
-  # reads /etc/fish (NixOS's environment and completions), and takes over
-  # what Home Manager's fish module did for the owner: their session
-  # variables and shell aliases, and the starship and yazi
-  # integrations. Other features add their aliases with
+  # reads /etc/fish (NixOS's environment and completions), and starts
+  # starship and defines yazi's `y`. Other features add their aliases with
   # wrappers.fish.shellAliases (bat, eza, grep).
   flake.modules.nixos.base =
     {
@@ -17,20 +15,7 @@ in
       ...
     }:
     let
-      hm = config.home-manager.users.${username};
-      starship = config.wrappers.starship;
-
-      # Home Manager's session variables, translated to fish the way its fish
-      # module does (in a function, so the script's `return` guard works).
-      hmSessionVars = pkgs.runCommandLocal "hm-session-vars.fish" { } ''
-        (
-          echo "function setup_hm_session_vars"
-          ${lib.getExe pkgs.babelfish} < ${hm.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh
-          echo "end"
-          echo "setup_hm_session_vars"
-          echo "functions -e setup_hm_session_vars"
-        ) > $out
-      '';
+      inherit (config.wrappers) starship;
     in
     {
       imports = [ inputs.nix-wrapper-modules.nixosModules.fish ];
@@ -42,7 +27,7 @@ in
         # Keep reading /etc/fish: NixOS's PATH, environment and completions.
         flags."--no-config" = false;
 
-        shellAliases = hm.home.shellAliases // {
+        shellAliases = {
           open = lib.getExe' pkgs.xdg-utils "xdg-open";
           ns = lib.getExe pkgs.nix-search-cli;
           "nf." = "nix fmt .";
@@ -70,18 +55,13 @@ in
         ];
 
         configFile.content = ''
-          if test "$USER" = ${username}
-            source ${hmSessionVars}
-          end
-
           function gpa --description "Pull all git repos in subdirectories"
             for d in */
               git -C $d pull
             end
           end
 
-          # yazi, changing to the directory it was left in (Home Manager's
-          # yazi integration).
+          # yazi, changing to the directory it was left in.
           function y
             set -l tmp (mktemp -t "yazi-cwd.XXXXX")
             command yazi $argv --cwd-file="$tmp"
