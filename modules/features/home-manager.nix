@@ -32,20 +32,11 @@ in
       pc = {
         imports = [ config.flake.modules.nixos.base ];
 
-        home-manager.users.${username}.imports = with config.flake.modules.homeManager; [
-          gui
-          wayland
-        ];
+        home-manager.users.${username}.imports = [ config.flake.modules.homeManager.gui ];
 
         hardware.graphics.enable = true;
       };
-      niri = {
-        imports = [ config.flake.modules.nixos.pc ];
-
-        home-manager.users.${username}.imports = with config.flake.modules.homeManager; [
-          niri
-        ];
-      };
+      niri.imports = [ config.flake.modules.nixos.pc ];
     };
     homeManager.base = {
       home = {

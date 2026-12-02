@@ -1,8 +1,8 @@
 _: {
-  flake.modules.homeManager.wayland =
+  flake.modules.nixos.pc =
     { pkgs, ... }:
     {
-      home.packages = with pkgs; [
+      environment.systemPackages = with pkgs; [
         brightnessctl
         grim
         slurp

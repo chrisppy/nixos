@@ -1,10 +1,10 @@
 _: {
-  flake.modules.homeManager.niri = {
-    wayland.windowManager.niri.settings.layout = {
+  flake.modules.nixos.niri = {
+    wrappers.niri.settings.layout = {
       gaps = 10;
       center-focused-column = "on-overflow";
 
-      preset-column-widths._children = [
+      preset-column-widths = [
         { proportion = 1.0 / 3.0; }
         { proportion = 0.5; }
         { proportion = 2.0 / 3.0; }
