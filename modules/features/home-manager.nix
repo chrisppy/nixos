@@ -32,8 +32,6 @@ in
       pc = {
         imports = [ config.flake.modules.nixos.base ];
 
-        home-manager.users.${username}.imports = [ config.flake.modules.homeManager.gui ];
-
         hardware.graphics.enable = true;
       };
       niri.imports = [ config.flake.modules.nixos.pc ];
