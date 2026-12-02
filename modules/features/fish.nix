@@ -6,8 +6,9 @@ in
   # A wrapped fish as everyone's shell, colored from base24-themes. It still
   # reads /etc/fish (NixOS's environment and completions), and takes over
   # what Home Manager's fish module did for the owner: their session
-  # variables and shell aliases, and the starship, direnv, eza and yazi
-  # integrations.
+  # variables and shell aliases, and the starship, direnv and yazi
+  # integrations. Other features add their aliases with
+  # wrappers.fish.shellAliases (bat, eza, grep).
   flake.modules.nixos.base =
     {
       config,
@@ -48,14 +49,6 @@ in
 
           h = "history";
           c = "clear";
-
-          # eza (Home Manager's eza integration)
-          ls = "eza";
-          ll = "eza -l";
-          la = "eza -a";
-          lt = "eza --tree";
-          lla = "eza -la";
-          tree = "eza --tree";
 
           # Git
           gs = "git status";
