@@ -1,9 +1,16 @@
-_: {
-  flake.modules.homeManager.base =
-    { lib, ... }:
+{ inputs, ... }:
+{
+  # A wrapped starship with its starship.toml in the store, colored from
+  # base24-themes. fish starts it (modules/term/fish.nix).
+  flake.modules.nixos.base =
+    { config, lib, ... }:
     {
-      programs.starship = {
+      imports = [ inputs.nix-wrapper-modules.nixosModules.starship ];
+
+      wrappers.starship = {
         enable = true;
+        imports = [ inputs.base24-themes.wrapperModules.starship ];
+        base24 = { inherit (config.base24) theme; };
         settings = {
           add_newline = true;
           command_timeout = 200;
@@ -32,10 +39,12 @@ _: {
           git_branch.style = "italic cyan";
           git_status = {
             style = "cyan";
-            conflicted = "";
-            up_to_date = "";
+            conflicted = "";
+            up_to_date = "";
           };
         };
       };
+
+      home-manager.sharedModules = [ { stylix.targets.starship.enable = false; } ];
     };
 }

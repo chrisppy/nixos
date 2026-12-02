@@ -17,8 +17,8 @@
       };
     homeManager.birdland =
       {
-        config,
         lib,
+        osConfig,
         pkgs,
         ...
       }:
@@ -39,7 +39,7 @@
             units = "imperial";
             clock.format = "HH:mm";
             date.format = "MMM dd";
-            feeds.command = "${lib.getExe config.programs.kitty.package} --class pressbox -e pressbox";
+            feeds.command = "${lib.getExe' osConfig.wrappers.kitty.wrapper "kitty"} --class pressbox -e pressbox";
             weather = {
               latitude = 39.41;
               longitude = -77.29;
