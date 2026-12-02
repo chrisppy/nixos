@@ -33,7 +33,12 @@ in
       c = base24.getColors base24.themes.${config.base24.theme};
     in
     {
-      imports = [ inputs.base24-themes.nixosModules.default ];
+      imports = with inputs.base24-themes.nixosModules; [
+        default
+        gtksourceview
+        nixos-icons
+        plymouth
+      ];
 
       options.ridgeline.theme = {
         fonts = {
@@ -53,7 +58,13 @@ in
       config = {
         # The one place the theme is named: every feature colored by
         # base24-themes reads it.
-        base24.theme = "birdland";
+        base24 = {
+          theme = "birdland";
+          # The `base24` style scheme for GtkSourceView editors, and the NixOS
+          # logo in the theme's blues and cyans (the boot splash shows it).
+          gtksourceview.enable = true;
+          nixosIcons.enable = true;
+        };
 
         fonts = {
           packages = lib.unique (

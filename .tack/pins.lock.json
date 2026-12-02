@@ -20,9 +20,9 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "base24-themes",
-    "rev": "9c263f30e9682e6f4b10021312ecb041fa97e281",
-    "narHash": "sha256-DKqQyBS4IgZORFdG064+h5jyJVurJ0sTbo6zIU5x41g=",
-    "lastModified": 1796228323,
+    "rev": "5117d0684f3d4ca00758b822620ffa0146592276",
+    "narHash": "sha256-vRdPr+SQzsHqMy2QoN8Xo7aq3FdkW9ftMQgPFfTVzIk=",
+    "lastModified": 1796247899,
     "public": true
   },
   "birdland": {
