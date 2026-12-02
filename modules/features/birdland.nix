@@ -1,5 +1,7 @@
-{ inputs, ... }:
+{ config, inputs, ... }:
 let
+  inherit (config.flake.lib) mkDomain;
+
   # Both classes below use the module; the key keeps it imported once.
   birdland = {
     key = "birdland";
@@ -116,6 +118,11 @@ in
 
           tarp.enable = true;
         };
+
+        # The feeds indicator's server. Bullpen also reads it from
+        # pressbox's client.json, but nothing writes that file now that the
+        # clients are wrappers (modules/features/pressbox.nix).
+        systemd.user.services.bullpen.environment.PRESSBOX_SERVER = "https://${mkDomain "feeds"}";
       };
   };
 }
