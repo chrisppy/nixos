@@ -1,27 +1,20 @@
 _: {
-  # Determinate Nixd handles garbage collection, but old system generations
-  # are GC roots it never removes. Drop the ones older than 30 days weekly
-  # (the current generation is always kept) so it can reclaim them.
-  flake.modules.nixos.base =
-    { config, ... }:
-    {
-      systemd = {
-        services.prune-system-generations = {
-          description = "Remove NixOS system generations older than 30 days";
-          serviceConfig.Type = "oneshot";
-          script = ''
-            ${config.nix.package}/bin/nix --extra-experimental-features nix-command \
-              profile wipe-history --profile /nix/var/nix/profiles/system --older-than 30d
-          '';
-        };
-        timers.prune-system-generations = {
-          wantedBy = [ "timers.target" ];
-          timerConfig = {
-            OnCalendar = "weekly";
-            RandomizedDelaySec = "1h";
-            Persistent = true;
-          };
-        };
+  # Garbage collection: weekly, drop system (and root's) generations older
+  # than 30 days, then everything nothing references any more. The current
+  # generation is always kept. During a build, Nix also collects on its own
+  # when free space drops under min-free, until there's max-free.
+  flake.modules.nixos.base = {
+    nix = {
+      gc = {
+        automatic = true;
+        dates = "weekly";
+        options = "--delete-older-than 30d";
+        randomizedDelaySec = "1h";
+      };
+      settings = {
+        min-free = 5 * 1024 * 1024 * 1024; # 5 GiB
+        max-free = 20 * 1024 * 1024 * 1024; # 20 GiB
       };
     };
+  };
 }
