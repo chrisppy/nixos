@@ -1,5 +1,7 @@
 _: {
-  flake.modules.homeManager.gui = {
-    programs.element-desktop.enable = true;
-  };
+  flake.modules.nixos.pc =
+    { pkgs, ... }:
+    {
+      environment.systemPackages = [ pkgs.fluffychat ];
+    };
 }
