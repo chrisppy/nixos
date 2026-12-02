@@ -30,9 +30,9 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "birdland",
-    "rev": "5df8cff8f0849eb39b847cb04f4bb57c4893d333",
-    "narHash": "sha256-ZzkOOEfJ9ZRnLKU4OBJDrC1AwFrB/GwnmmicXyDa5wE=",
-    "lastModified": 1796227570,
+    "rev": "681fd9a759f687fcbf308e50cc237b072d276223",
+    "narHash": "sha256-ABhDzTFr6im5K+0wCfikzZmrsszpI4afcMfR0WH4ecg=",
+    "lastModified": 1796229254,
     "public": true
   },
   "devfmt": {
