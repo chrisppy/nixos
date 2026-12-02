@@ -7,6 +7,7 @@
     "freecad-flake": "github:chrisppy/freecad-flake",
     "home-manager": "github:nix-community/home-manager/release-26.05",
     "niri-nix": "git+https://codeberg.org/BANanaD3V/niri-nix",
+    "nix-wrapper-modules": "github:nix-community/nix-wrapper-modules",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-26.05",
     "nixpkgs-kernel": "github:NixOS/nixpkgs/f68407657ad294471eb4b2e65d193df26edf729f",
     "nixpkgs-unstable": "github:NixOS/nixpkgs/nixos-unstable",
@@ -79,6 +80,15 @@
     "narHash": "sha256-tp8aArbo2blNkTbKw27/fWFO2gLtgRqJT+2lXyXAkxw=",
     "lastModified": 1794096592,
     "revCount": 222
+  },
+  "nix-wrapper-modules": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "nix-wrapper-modules",
+    "rev": "435c4e34a9408a7d07dc9704f92ebea82b17862f",
+    "narHash": "sha256-pXv3E8ei4Hsd1l3NottmyyRiLNwCrBXjzN39jmhu2Ms=",
+    "lastModified": 1796137493,
+    "public": true
   },
   "nixpkgs": {
     "type": "github",

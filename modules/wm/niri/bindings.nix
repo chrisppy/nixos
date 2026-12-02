@@ -1,13 +1,13 @@
 _: {
   flake.modules.homeManager.niri =
-    { config, lib, ... }:
+    { lib, osConfig, ... }:
     let
       left = "Left";
       down = "Down";
       up = "Up";
       right = "Right";
       launcher = "birdland-dugout";
-      term = lib.getExe config.programs.kitty.package;
+      term = lib.getExe' osConfig.wrappers.kitty.wrapper "kitty";
     in
     {
       wayland.windowManager.niri.settings.binds = {
