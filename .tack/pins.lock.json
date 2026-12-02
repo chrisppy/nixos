@@ -5,7 +5,6 @@
     "devfmt": "github:red-oxide/devfmt",
     "disko": "github:nix-community/disko",
     "freecad-flake": "github:chrisppy/freecad-flake",
-    "home-manager": "github:nix-community/home-manager/release-26.05",
     "niri-nix": "git+https://codeberg.org/BANanaD3V/niri-nix",
     "nix-wrapper-modules": "github:nix-community/nix-wrapper-modules",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-26.05",
@@ -59,15 +58,6 @@
     "rev": "e8036a146a5dfb042588b7a727b8443adea81825",
     "narHash": "sha256-rLShsTtmYAGyqeGTImwpw3GqqiTm5R/oxBWJ3VHLoA0=",
     "lastModified": 1796157097,
-    "public": true
-  },
-  "home-manager": {
-    "type": "github",
-    "owner": "nix-community",
-    "repo": "home-manager",
-    "rev": "8427ce843886296bcba163ed3c6ed4368a676362",
-    "narHash": "sha256-x/SIRUpSU0EhjeubHPUexVVUCHiPXn2sgLF+W106x8M=",
-    "lastModified": 1796054176,
     "public": true
   },
   "niri-nix": {

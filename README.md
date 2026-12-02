@@ -34,9 +34,11 @@ secrets/      sops-nix encrypted secrets
 ```
 
 Every `.nix` file under `modules/` is imported (flake-parts, via devfmt's
-`importTree`). A feature adds to the NixOS and Home Manager classes it needs
-(`flake.modules.nixos.<class>`, `flake.modules.homeManager.<class>`), and a
-host's `imports.nix` picks classes.
+`importTree`). A feature adds to the NixOS classes it needs
+(`flake.modules.nixos.<class>`), and a host's `imports.nix` picks classes.
+Programs are configured by wrapping them
+([nix-wrapper-modules](https://github.com/nix-community/nix-wrapper-modules))
+rather than by writing files into home directories: there is no Home Manager.
 
 ## Inputs
 
@@ -56,8 +58,8 @@ Inputs are pinned with [tack](https://github.com/manic-systems/tack) in
 ## Key inputs
 
 - [nixpkgs](https://github.com/NixOS/nixpkgs) (26.05)
-- [home-manager](https://github.com/nix-community/home-manager)
 - [disko](https://github.com/nix-community/disko)
 - [sops-nix](https://github.com/Mic92/sops-nix)
-- [stylix](https://github.com/danth/stylix)
+- [nix-wrapper-modules](https://github.com/nix-community/nix-wrapper-modules)
+- [base24-themes](https://github.com/red-oxide/base24-themes)
 - [niri](https://github.com/niri-wm/niri)

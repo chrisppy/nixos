@@ -1,6 +1,6 @@
 _: {
   # gh, with its config.yml from Nix, and as git's credential helper for
-  # GitHub (which Home Manager's gh module added to its gitconfig).
+  # GitHub.
   flake.modules.nixos.pc =
     { lib, pkgs, ... }:
     let
@@ -16,7 +16,7 @@ _: {
 
       # gh keeps its login (hosts.yml) next to config.yml, so GH_CONFIG_DIR
       # can't point into the store. The wrapper links the store config.yml
-      # into ~/.config/gh instead, as Home Manager's module did.
+      # into ~/.config/gh instead.
       gh = pkgs.symlinkJoin {
         name = "gh-wrapped";
         paths = [ pkgs.gh ];

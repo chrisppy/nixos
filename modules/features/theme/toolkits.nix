@@ -3,9 +3,8 @@
 { inputs, ... }:
 {
   flake.modules.nixos = {
-    # base24-themes writes the GTK settings with dconf, and Home Manager's
-    # activation fails with "name is not activatable" without its D-Bus
-    # service.
+    # base24-themes writes the GTK settings to dconf, which GTK reads on
+    # Wayland.
     base.programs.dconf.enable = true;
 
     pc =

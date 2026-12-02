@@ -35,10 +35,6 @@ url     = "github:nix-community/disko"
 follows = { devfmt = "devfmt", nixpkgs = "nixpkgs" }
 url     = "github:chrisppy/freecad-flake"
 
-[inputs.home-manager]
-follows = { nixpkgs = "nixpkgs" }
-url     = "github:nix-community/home-manager/release-26.05"
-
 [inputs.niri-nix]
 url = "git+https://codeberg.org/BANanaD3V/niri-nix"
 
@@ -54,10 +50,10 @@ url     = "github:red-oxide/pressbox"
 
 # The tack CLI; nixpkgs only packages 1.0.x. Keeps its own nixpkgs so
 # cache.manic.systems has it prebuilt.
-# Helix with Steel plugins (Home Manager module and plugin set). rebar pins
-# with tack and is recomposable, so these follows reach its own pins.
+# Helix with Steel plugins (NixOS module and plugin set). rebar pins with
+# tack and is recomposable, so these follows reach its own pins.
 [inputs.rebar]
-follows = { devfmt = "devfmt", home-manager = "home-manager", nixpkgs = "nixpkgs" }
+follows = { devfmt = "devfmt", nixpkgs = "nixpkgs" }
 url     = "github:red-oxide/rebar"
 
 [inputs.tack]
