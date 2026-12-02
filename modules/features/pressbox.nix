@@ -124,25 +124,20 @@ in
       };
     };
     # The clients, as pressbox's wrappers with the server baked in. Podcasts
-    # play in the wrapped mpv (modules/features/mpv.nix).
+    # play in `mpv` from the PATH: the wrapped one (modules/features/mpv.nix).
     nixos.pc =
-      {
-        config,
-        lib,
-        pkgs,
-        ...
-      }:
+      { pkgs, ... }:
       let
         server = "https://${mkDomain name}";
       in
       {
-        environment.systemPackages = [
-          (inputs.pressbox.wrappers.pressbox.wrap {
-            inherit pkgs server;
-            player = lib.getExe config.wrappers.mpv.wrapper;
-          })
-          (inputs.pressbox.wrappers.pressbox-iced.wrap { inherit pkgs server; })
-        ];
+        environment.systemPackages = map (client: client.wrap { inherit pkgs server; }) (
+          with inputs.pressbox.wrappers;
+          [
+            pressbox
+            pressbox-iced
+          ]
+        );
       };
   };
 }
