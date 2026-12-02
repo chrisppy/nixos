@@ -11,7 +11,6 @@
     "nixpkgs": "github:NixOS/nixpkgs/nixos-26.05",
     "nixpkgs-kernel": "github:NixOS/nixpkgs/f68407657ad294471eb4b2e65d193df26edf729f",
     "nixpkgs-unstable": "github:NixOS/nixpkgs/nixos-unstable",
-    "opengym": "github:DuarteSantos8/openGym",
     "pressbox": "github:red-oxide/pressbox",
     "rebar": "github:red-oxide/rebar",
     "sops-nix": "github:Mic92/sops-nix",
@@ -22,9 +21,9 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "base24-themes",
-    "rev": "5b77270346871437c7de976545014e8fc70fc033",
-    "narHash": "sha256-2vcNzEsYXUIhLvSYpUa1fIV22bBlH4B/9hoqMGarDqY=",
-    "lastModified": 1796215942,
+    "rev": "1d08d7e638f96d7bd4fd5bbc3d4ecd4329e5d607",
+    "narHash": "sha256-Mtoub/1QGNf2gVi1o3ARrPhYAfMKhUjmgJ7xfLrUOks=",
+    "lastModified": 1796226050,
     "public": true
   },
   "birdland": {
@@ -115,15 +114,6 @@
     "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
     "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
     "lastModified": 1796087880,
-    "public": true
-  },
-  "opengym": {
-    "type": "github",
-    "owner": "DuarteSantos8",
-    "repo": "openGym",
-    "rev": "e4a68a94c42a3c17cbd560d66ce2e46a7048ab99",
-    "narHash": "sha256-FgWluxi5sGtj9Y5wknRqMbRXnqUg5Q8rT6GnX6u5AMA=",
-    "lastModified": 1794751988,
     "public": true
   },
   "pressbox": {
