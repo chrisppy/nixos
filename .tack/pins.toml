@@ -48,11 +48,6 @@ url = "git+https://codeberg.org/BANanaD3V/niri-nix"
 follows = { nixpkgs = "nixpkgs" }
 url     = "github:nix-community/nix-wrapper-modules"
 
-[inputs.opengym]
-dir     = "contrib/nix"
-follows = { nixpkgs = "nixpkgs" }
-url     = "github:DuarteSantos8/openGym"
-
 [inputs.pressbox]
 follows = { devfmt = "devfmt", nixpkgs = "nixpkgs" }
 url     = "github:red-oxide/pressbox"
