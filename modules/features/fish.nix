@@ -6,7 +6,7 @@ in
   # A wrapped fish as everyone's shell, colored from base24-themes. It still
   # reads /etc/fish (NixOS's environment and completions), and takes over
   # what Home Manager's fish module did for the owner: their session
-  # variables and shell aliases, and the starship, direnv and yazi
+  # variables and shell aliases, and the starship and yazi
   # integrations. Other features add their aliases with
   # wrappers.fish.shellAliases (bat, eza, grep).
   flake.modules.nixos.base =
@@ -92,8 +92,6 @@ in
           end
 
           if status is-interactive
-            ${lib.getExe pkgs.direnv} hook fish | source
-
             # starship's init calls the unwrapped binary, so it needs the
             # config path itself.
             if test "$TERM" != dumb
