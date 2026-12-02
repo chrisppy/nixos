@@ -1,18 +1,14 @@
 _: {
   flake.modules.nixos.base =
+    { config, pkgs, ... }:
     {
-      config,
-      pkgs,
-      ...
-    }:
-    {
-      stylix.fonts = {
+      ridgeline.theme.fonts = {
         monospace = {
           package = pkgs.nerd-fonts.fira-code;
           name = "FiraCode Nerd Font Mono";
         };
-        serif = config.stylix.fonts.monospace;
-        sansSerif = config.stylix.fonts.monospace;
+        serif = config.ridgeline.theme.fonts.monospace;
+        sansSerif = config.ridgeline.theme.fonts.monospace;
         emoji = {
           package = pkgs.noto-fonts-color-emoji;
           name = "Noto Color Emoji";

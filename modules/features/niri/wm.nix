@@ -13,8 +13,8 @@ _: {
       wrappers.niri.settings = {
         prefer-no-csd = _: { };
         cursor = {
-          xcursor-theme = config.stylix.cursor.name;
-          xcursor-size = config.stylix.cursor.size;
+          xcursor-theme = config.ridgeline.theme.cursor.name;
+          xcursor-size = config.ridgeline.theme.cursor.size;
           hide-when-typing = _: { };
         };
         screenshot-path = "~/pictures/screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";

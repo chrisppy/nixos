@@ -12,10 +12,8 @@
         imports = [ inputs.base24-themes.wrapperModules.zathura ];
         base24 = {
           inherit (config.base24) theme;
-          opacity = config.stylix.opacity.applications;
+          opacity = config.ridgeline.theme.opacity.applications;
         };
       };
-
-      home-manager.sharedModules = [ { stylix.targets.zathura.enable = false; } ];
     };
 }

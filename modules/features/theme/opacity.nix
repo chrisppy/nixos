@@ -1,6 +1,6 @@
 _: {
   flake.modules.nixos.base = {
-    stylix.opacity = {
+    ridgeline.theme.opacity = {
       applications = 1.0;
       desktop = 1.0;
       popups = 1.0;

@@ -23,7 +23,5 @@
           sort_reverse = false;
         };
       };
-
-      home-manager.sharedModules = [ { stylix.targets.yazi.enable = false; } ];
     };
 }

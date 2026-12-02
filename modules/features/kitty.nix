@@ -11,11 +11,11 @@
       };
 
     # A wrapped kitty with its kitty.conf in the store, colored from
-    # base24-themes. The font and opacity still come from Stylix's settings.
+    # base24-themes. The font and opacity come from ridgeline.theme.
     nixos.pc =
       { config, pkgs, ... }:
       let
-        inherit (config.stylix) fonts opacity;
+        inherit (config.ridgeline.theme) fonts opacity;
       in
       {
         imports = [ inputs.nix-wrapper-modules.nixosModules.kitty ];
@@ -35,8 +35,6 @@
             size = fonts.sizes.terminal;
           };
         };
-
-        home-manager.sharedModules = [ { stylix.targets.kitty.enable = false; } ];
       };
   };
 }

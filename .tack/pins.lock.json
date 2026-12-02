@@ -14,16 +14,15 @@
     "pressbox": "github:red-oxide/pressbox",
     "rebar": "github:red-oxide/rebar",
     "sops-nix": "github:Mic92/sops-nix",
-    "stylix": "github:danth/stylix/release-26.05",
     "tack": "github:manic-systems/tack"
   },
   "base24-themes": {
     "type": "github",
     "owner": "red-oxide",
     "repo": "base24-themes",
-    "rev": "9c263f30e9682e6f4b10021312ecb041fa97e281",
-    "narHash": "sha256-DKqQyBS4IgZORFdG064+h5jyJVurJ0sTbo6zIU5x41g=",
-    "lastModified": 1796228323,
+    "rev": "b73fc2d4f694b49d381215aa99edd775f947d90e",
+    "narHash": "sha256-9WSm3KPrc5dIQgP08UjWXeBqlWEG/BM0YPCf42+/xDY=",
+    "lastModified": 1796251537,
     "public": true
   },
   "birdland": {
@@ -141,15 +140,6 @@
     "rev": "d5abe5e53200ad48254e8e6bd95e6cef94e66577",
     "narHash": "sha256-2p8/wnENYHU2Z79Ir/rpq+V1sMI9mSD6xGAlvlbVBUY=",
     "lastModified": 1795471345,
-    "public": true
-  },
-  "stylix": {
-    "type": "github",
-    "owner": "danth",
-    "repo": "stylix",
-    "rev": "dfb8f93ee16d817811363b26c64d9e59bec03c5b",
-    "narHash": "sha256-/odhJRZ0iueFk7Ik25/KTZJlgjtNPdzZPdG7KO2FWhM=",
-    "lastModified": 1791578552,
     "public": true
   },
   "tack": {

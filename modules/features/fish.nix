@@ -107,9 +107,5 @@ in
         package = config.wrappers.fish.wrapper;
       };
       users.users.${username}.shell = config.programs.fish.package;
-
-      # Stylix themes fish from both /etc/fish and Home Manager.
-      stylix.targets.fish.enable = false;
-      home-manager.sharedModules = [ { stylix.targets.fish.enable = false; } ];
     };
 }

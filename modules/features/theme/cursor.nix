@@ -1,11 +1,8 @@
 _: {
   flake.modules.nixos.base =
+    { pkgs, ... }:
     {
-      pkgs,
-      ...
-    }:
-    {
-      stylix.cursor = {
+      ridgeline.theme.cursor = {
         package = pkgs.bibata-cursors;
         name = "Bibata-Modern-Amber";
         size = 24;

@@ -12,7 +12,5 @@
         imports = [ inputs.base24-themes.wrapperModules.mpv ];
         base24 = { inherit (config.base24) theme; };
       };
-
-      home-manager.sharedModules = [ { stylix.targets.mpv.enable = false; } ];
     };
 }
