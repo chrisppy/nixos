@@ -33,7 +33,6 @@ in
         imports = [ config.flake.modules.nixos.base ];
 
         home-manager.users.${username}.imports = with config.flake.modules.homeManager; [
-          dev
           gui
           wayland
         ];
