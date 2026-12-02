@@ -41,8 +41,12 @@ jobs:
           name: red-oxide
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
+      # tack asks GitHub's API for each pin; without a token the anonymous
+      # rate limit fails most of them.
       - name: Update pins
         run: nix run github:manic-systems/tack/v2.0.0 -- update
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # Evaluate every host rather than `nix flake check --no-build`: hosts read
       # files built during evaluation (e.g. birdland's theme yaml), which
