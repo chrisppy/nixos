@@ -9,10 +9,7 @@
       _module.args.pkgs = lib.mkForce inputs.nixpkgs-unstable.legacyPackages.${system};
 
       devShells.default = pkgs.mkShell {
-        packages = [
-          pkgs.just
-          pkgs.qmk
-        ];
+        packages = [ pkgs.just ];
       };
     };
 }
