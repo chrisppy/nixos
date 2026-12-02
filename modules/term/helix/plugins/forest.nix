@@ -1,17 +1,15 @@
 _: {
-  flake.modules.homeManager.base = {
-    programs.nhx.plugins.forest = {
-      enable = true;
-      config = {
-        style = "snacks";
-        circularKeybinds = true;
-        position = "left";
-        ignore = [
-          ".git"
-          "target"
-          ".cache"
-        ];
+  flake.modules.nixos.base =
+    { steelPlugins, ... }:
+    {
+      programs.rebar = {
+        plugins = [ steelPlugins.forest ];
+        init = ''
+          (require "forest/forest.scm")
+          (forest-snack-circular-keybinds #t)
+          (forest-set-style! 'snacks)
+          (forest-configure! 'left #:ignore (list ".git" "target" ".cache"))
+        '';
       };
     };
-  };
 }

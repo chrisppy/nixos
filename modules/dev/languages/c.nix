@@ -1,28 +1,35 @@
 _: {
-  flake.modules.homeManager.dev =
-    { lib, pkgs, ... }:
-    {
-      home.packages = with pkgs; [
-        clang
-        clang-tools
-        gdb
-      ];
-
-      programs.nhx.languages = {
-        language = [
-          {
-            name = "c";
-            auto-format = true;
-          }
-          {
-            name = "cpp";
-            auto-format = true;
-          }
+  flake.modules = {
+    homeManager.dev =
+      { pkgs, ... }:
+      {
+        home.packages = with pkgs; [
+          clang
+          clang-tools
+          gdb
         ];
+      };
 
-        language-server = {
-          clangd.command = lib.getExe' pkgs.clang-tools "clangd";
+    # Helix's side, in the wrapped hx (modules/term/helix).
+    nixos.pc =
+      { lib, pkgs, ... }:
+      {
+        programs.rebar.languages = {
+          language = [
+            {
+              name = "c";
+              auto-format = true;
+            }
+            {
+              name = "cpp";
+              auto-format = true;
+            }
+          ];
+
+          language-server = {
+            clangd.command = lib.getExe' pkgs.clang-tools "clangd";
+          };
         };
       };
-    };
+  };
 }

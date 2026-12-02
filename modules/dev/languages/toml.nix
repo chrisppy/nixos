@@ -1,34 +1,41 @@
 _: {
-  flake.modules.homeManager.dev =
-    { lib, pkgs, ... }:
-    {
-      home.packages = with pkgs; [
-        taplo
-      ];
-
-      programs.nhx.languages = {
-        language = [
-          {
-            name = "toml";
-            auto-format = true;
-            # Taplo is both the LSP and the formatter
-            formatter = {
-              command = lib.getExe pkgs.taplo;
-              args = [
-                "fmt"
-                "-"
-              ];
-            };
-          }
+  flake.modules = {
+    homeManager.dev =
+      { pkgs, ... }:
+      {
+        home.packages = with pkgs; [
+          taplo
         ];
+      };
 
-        language-server.taplo = {
-          command = lib.getExe pkgs.taplo;
-          args = [
-            "lsp"
-            "stdio"
+    # Helix's side, in the wrapped hx (modules/term/helix).
+    nixos.pc =
+      { lib, pkgs, ... }:
+      {
+        programs.rebar.languages = {
+          language = [
+            {
+              name = "toml";
+              auto-format = true;
+              # Taplo is both the LSP and the formatter
+              formatter = {
+                command = lib.getExe pkgs.taplo;
+                args = [
+                  "fmt"
+                  "-"
+                ];
+              };
+            }
           ];
+
+          language-server.taplo = {
+            command = lib.getExe pkgs.taplo;
+            args = [
+              "lsp"
+              "stdio"
+            ];
+          };
         };
       };
-    };
+  };
 }

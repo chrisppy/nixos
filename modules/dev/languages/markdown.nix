@@ -1,33 +1,40 @@
 _: {
-  flake.modules.homeManager.dev =
-    { lib, pkgs, ... }:
-    {
-      home.packages = with pkgs; [
-        ltex-ls
-        marksman
-      ];
-
-      programs.nhx.languages = {
-        language = [
-          {
-            name = "markdown";
-            language-servers = [
-              "marksman"
-              "ltex-ls"
-            ];
-            auto-format = true;
-          }
+  flake.modules = {
+    homeManager.dev =
+      { pkgs, ... }:
+      {
+        home.packages = with pkgs; [
+          ltex-ls
+          marksman
         ];
+      };
 
-        language-server = {
-          marksman = {
-            command = lib.getExe pkgs.marksman;
-            args = [ "server" ];
-          };
-          ltex-ls = {
-            command = lib.getExe pkgs.ltex-ls;
+    # Helix's side, in the wrapped hx (modules/term/helix).
+    nixos.pc =
+      { lib, pkgs, ... }:
+      {
+        programs.rebar.languages = {
+          language = [
+            {
+              name = "markdown";
+              language-servers = [
+                "marksman"
+                "ltex-ls"
+              ];
+              auto-format = true;
+            }
+          ];
+
+          language-server = {
+            marksman = {
+              command = lib.getExe pkgs.marksman;
+              args = [ "server" ];
+            };
+            ltex-ls = {
+              command = lib.getExe pkgs.ltex-ls;
+            };
           };
         };
       };
-    };
+  };
 }

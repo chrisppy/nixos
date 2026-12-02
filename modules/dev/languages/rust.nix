@@ -1,14 +1,18 @@
 _: {
-  flake.modules.homeManager.dev =
-    { pkgs, ... }:
-    {
-      home.packages = with pkgs; [
-        clippy
-        rust-analyzer
-        rustfmt
-      ];
+  flake.modules = {
+    homeManager.dev =
+      { pkgs, ... }:
+      {
+        home.packages = with pkgs; [
+          clippy
+          rust-analyzer
+          rustfmt
+        ];
+      };
 
-      programs.nhx.languages = {
+    # Helix's side, in the wrapped hx (modules/term/helix).
+    nixos.pc = {
+      programs.rebar.languages = {
         language = [
           {
             name = "rust";
@@ -25,4 +29,5 @@ _: {
         };
       };
     };
+  };
 }

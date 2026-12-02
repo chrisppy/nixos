@@ -6,13 +6,13 @@
     "disko": "github:nix-community/disko",
     "freecad-flake": "github:chrisppy/freecad-flake",
     "home-manager": "github:nix-community/home-manager/release-26.05",
-    "nhx": "github:Ra77a3l3-jar/nhx",
     "niri-nix": "git+https://codeberg.org/BANanaD3V/niri-nix",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-26.05",
     "nixpkgs-kernel": "github:NixOS/nixpkgs/f68407657ad294471eb4b2e65d193df26edf729f",
     "nixpkgs-unstable": "github:NixOS/nixpkgs/nixos-unstable",
     "opengym": "github:DuarteSantos8/openGym",
     "pressbox": "github:red-oxide/pressbox",
+    "rebar": "github:red-oxide/rebar",
     "sops-nix": "github:Mic92/sops-nix",
     "stylix": "github:danth/stylix/release-26.05",
     "tack": "github:manic-systems/tack"
@@ -71,15 +71,6 @@
     "lastModified": 1795325060,
     "public": true
   },
-  "nhx": {
-    "type": "github",
-    "owner": "Ra77a3l3-jar",
-    "repo": "nhx",
-    "rev": "d04fba43d3ba2cd8cc0e8bcf31eff84392b5e7d7",
-    "narHash": "sha256-HxVuPICakeXAI7sjXU/M11dLcQ0EsWtCN7aucZEEdsc=",
-    "lastModified": 1793731467,
-    "public": true
-  },
   "niri-nix": {
     "type": "git",
     "url": "https://codeberg.org/BANanaD3V/niri-nix",
@@ -132,6 +123,15 @@
     "rev": "13816f9d8d768ec60b2ab7e73a62e76246174d99",
     "narHash": "sha256-XHtsYUSW7M8/dQOwICYoXa+Br6aDVkPa0S9a54f7RMg=",
     "lastModified": 1796037402,
+    "public": true
+  },
+  "rebar": {
+    "type": "github",
+    "owner": "red-oxide",
+    "repo": "rebar",
+    "rev": "c13d71f2087111321e99f0936a8c2bc2f241c54b",
+    "narHash": "sha256-GcIVGhuo5ZZOZVSqiimosR8HscNFvazMVjcYHodOOFg=",
+    "lastModified": 1796126134,
     "public": true
   },
   "sops-nix": {

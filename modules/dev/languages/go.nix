@@ -1,40 +1,47 @@
 _: {
-  flake.modules.homeManager.dev =
-    { lib, pkgs, ... }:
-    {
-      home.packages = with pkgs; [
-        go
-        gopls
-        gotools
-      ];
-
-      programs.nhx.languages = {
-        language = [
-          {
-            name = "go";
-            auto-format = true;
-            formatter = {
-              command = lib.getExe' pkgs.gotools "goimports";
-            };
-          }
+  flake.modules = {
+    homeManager.dev =
+      { pkgs, ... }:
+      {
+        home.packages = with pkgs; [
+          go
+          gopls
+          gotools
         ];
+      };
 
-        language-server.gopls = {
-          command = lib.getExe pkgs.gopls;
-          config = {
-            # Advanced gopls settings
-            hints = {
-              assignVariableTypes = true;
-              compositeLiteralFields = true;
-              parameterNames = true;
+    # Helix's side, in the wrapped hx (modules/term/helix).
+    nixos.pc =
+      { lib, pkgs, ... }:
+      {
+        programs.rebar.languages = {
+          language = [
+            {
+              name = "go";
+              auto-format = true;
+              formatter = {
+                command = lib.getExe' pkgs.gotools "goimports";
+              };
+            }
+          ];
+
+          language-server.gopls = {
+            command = lib.getExe pkgs.gopls;
+            config = {
+              # Advanced gopls settings
+              hints = {
+                assignVariableTypes = true;
+                compositeLiteralFields = true;
+                parameterNames = true;
+              };
+              analyses = {
+                unusedparams = true;
+                shadow = true;
+              };
+              staticcheck = true;
             };
-            analyses = {
-              unusedparams = true;
-              shadow = true;
-            };
-            staticcheck = true;
           };
         };
       };
-    };
+  };
 }

@@ -1,14 +1,18 @@
 _: {
-  flake.modules.homeManager.dev =
-    { pkgs, ... }:
-    {
-      home.packages = with pkgs; [
-        nil
-        nixd
-        nixfmt
-      ];
+  flake.modules = {
+    homeManager.dev =
+      { pkgs, ... }:
+      {
+        home.packages = with pkgs; [
+          nil
+          nixd
+          nixfmt
+        ];
+      };
 
-      programs.nhx.languages = {
+    # Helix's side, in the wrapped hx (modules/term/helix).
+    nixos.pc = {
+      programs.rebar.languages = {
         language = [
           {
             name = "nix";
@@ -18,4 +22,5 @@ _: {
         ];
       };
     };
+  };
 }
