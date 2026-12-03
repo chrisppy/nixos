@@ -8,12 +8,7 @@ in
   # opacity the other features read from ridgeline.theme (set in the files
   # next to this one).
   flake.modules.nixos.base =
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
+    { config, lib, ... }:
     let
       cfg = config.ridgeline.theme;
       inherit (lib) mkOption types;
