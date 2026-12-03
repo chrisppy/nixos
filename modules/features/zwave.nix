@@ -1,8 +1,4 @@
-{
-  config,
-  inputs,
-  ...
-}:
+{ config, ... }:
 let
   inherit (config.flake.meta.owner) username;
 in
@@ -10,12 +6,11 @@ in
   flake.modules.nixos.zwave =
     {
       config,
-      pkgs,
+      unstable,
       ...
     }:
     let
       cfgFile = "zwave-js-keys.json";
-      unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 
       # Home Assistant 2026.11 (zwave-js-server-python 0.75) needs server
       # schema 52; nixpkgs-unstable still ships 3.11.0 (schema 51). Drop this

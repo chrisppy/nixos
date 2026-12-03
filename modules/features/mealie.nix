@@ -5,10 +5,7 @@ let
 in
 {
   flake.modules.nixos.mealie =
-    { config, pkgs, ... }:
-    let
-      unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-    in
+    { config, unstable, ... }:
     {
       # Run unstable's module with unstable's package: they change together
       # (3.31 moved libexec/init_db), and 26.05's module can't start it.
