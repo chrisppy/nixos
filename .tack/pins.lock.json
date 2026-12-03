@@ -55,9 +55,9 @@
     "type": "github",
     "owner": "chrisppy",
     "repo": "freecad-flake",
-    "rev": "4fa4b1dbe2d70eeb882ee83e46957a384f90517b",
-    "narHash": "sha256-KUZ2uyPQkim8OBS7e0ldPiYDj9V9wSL3eASBE9wbb2M=",
-    "lastModified": 1796253487,
+    "rev": "36975c4f1c3c217e42e6e4a968aae9c9bc57da83",
+    "narHash": "sha256-502QJQjRCx1WDIu+pvxAobVoaDouDjzqnLqDQXkjAKY=",
+    "lastModified": 1796325947,
     "public": true
   },
   "niri-nix": {
