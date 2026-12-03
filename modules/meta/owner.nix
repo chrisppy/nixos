@@ -1,4 +1,7 @@
 { config, ... }:
+let
+  inherit (config.flake.meta) owner;
+in
 {
   flake = {
     meta.owner = {
@@ -8,20 +11,29 @@
     };
 
     modules = {
-      nixos.base = {
-        users.users.${config.flake.meta.owner.username} = {
-          isNormalUser = true;
-          initialPassword = "";
-          extraGroups = [
-            "input"
-            "networkmanager"
-            "render"
-            "video"
-          ];
-        };
+      nixos.base =
+        { config, ... }:
+        {
+          # Passwords are declarative: /etc/shadow comes from here on every
+          # switch, so `passwd` can't drift from the config. The hash is a
+          # sops secret, decrypted before users are set up. (The ISO, which
+          # has no sops key, opts out in modules/hosts/iso/host.nix.)
+          sops.secrets.user_password_hash.neededForUsers = true;
+          users.mutableUsers = false;
 
-        nix.settings.trusted-users = [ config.flake.meta.owner.username ];
-      };
+          users.users.${owner.username} = {
+            isNormalUser = true;
+            hashedPasswordFile = config.sops.secrets.user_password_hash.path;
+            extraGroups = [
+              "input"
+              "networkmanager"
+              "render"
+              "video"
+            ];
+          };
+
+          nix.settings.trusted-users = [ owner.username ];
+        };
     };
   };
 }
