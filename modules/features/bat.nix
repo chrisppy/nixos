@@ -24,7 +24,7 @@
           prettybat
         ];
         variables = {
-          BAT_CONFIG_DIR = bat.BAT_CONFIG_DIR;
+          inherit (bat) BAT_CONFIG_DIR;
           BAT_CACHE_PATH = "${bat}/bat-cache";
           MANPAGER = "sh -c 'col --no-backspaces --spaces | bat --language man'";
           MANROFFOPT = "-c";
