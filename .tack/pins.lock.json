@@ -1,6 +1,6 @@
 {
   "$declared": {
-    "base24-themes": "github:red-oxide/base24-themes",
+    "twinight": "github:red-oxide/twinight",
     "birdland": "github:red-oxide/birdland",
     "devfmt": "github:red-oxide/devfmt",
     "disko": "github:nix-community/disko",
@@ -15,10 +15,10 @@
     "sops-nix": "github:Mic92/sops-nix",
     "tack": "github:manic-systems/tack"
   },
-  "base24-themes": {
+  "twinight": {
     "type": "github",
     "owner": "red-oxide",
-    "repo": "base24-themes",
+    "repo": "twinight",
     "rev": "b73fc2d4f694b49d381215aa99edd775f947d90e",
     "narHash": "sha256-9WSm3KPrc5dIQgP08UjWXeBqlWEG/BM0YPCf42+/xDY=",
     "lastModified": 1796251537,

@@ -61,5 +61,5 @@ Inputs are pinned with [tack](https://github.com/manic-systems/tack) in
 - [disko](https://github.com/nix-community/disko)
 - [sops-nix](https://github.com/Mic92/sops-nix)
 - [nix-wrapper-modules](https://github.com/nix-community/nix-wrapper-modules)
-- [base24-themes](https://github.com/red-oxide/base24-themes)
+- [twinight](https://github.com/red-oxide/twinight)
 - [niri](https://github.com/niri-wm/niri)

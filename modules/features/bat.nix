@@ -13,7 +13,7 @@
 
       wrappers.bat = {
         enable = true;
-        imports = [ inputs.base24-themes.wrapperModules.bat ];
+        imports = [ inputs.twinight.wrapperModules.bat ];
         base24 = { inherit (config.base24) theme; };
       };
 
