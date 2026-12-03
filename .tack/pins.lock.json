@@ -1,6 +1,6 @@
 {
   "$declared": {
-    "base24-themes": "github:red-oxide/base24-themes",
+    "twinight": "github:red-oxide/twinight",
     "birdland": "github:red-oxide/birdland",
     "devfmt": "github:red-oxide/devfmt",
     "disko": "github:nix-community/disko",
@@ -15,22 +15,22 @@
     "sops-nix": "github:Mic92/sops-nix",
     "tack": "github:manic-systems/tack"
   },
-  "base24-themes": {
+  "twinight": {
     "type": "github",
     "owner": "red-oxide",
-    "repo": "base24-themes",
-    "rev": "b73fc2d4f694b49d381215aa99edd775f947d90e",
-    "narHash": "sha256-9WSm3KPrc5dIQgP08UjWXeBqlWEG/BM0YPCf42+/xDY=",
-    "lastModified": 1796251537,
+    "repo": "twinight",
+    "rev": "20faeb171e3c6b199b1d3b97cb62deb817ca46af",
+    "narHash": "sha256-/UsbLeggJjG65z1FP4qxaVRCqcEE8EWnqYuT0Tz6+Jk=",
+    "lastModified": 1796329848,
     "public": true
   },
   "birdland": {
     "type": "github",
     "owner": "red-oxide",
     "repo": "birdland",
-    "rev": "ca5b546ae0e0bf9562000c3c882e0bff2337b921",
-    "narHash": "sha256-aM4j+8z/wsxEq438yTjtZHtD7RXahQa+6jfc9YSksQY=",
-    "lastModified": 1796267560,
+    "rev": "676f47a5b4b713a87e636055d17ea40a4a25fc31",
+    "narHash": "sha256-GABhRBd/kcLAb9AuAeNZValWD3jeHQtdcbWkDKKobnU=",
+    "lastModified": 1796329927,
     "public": true
   },
   "devfmt": {
