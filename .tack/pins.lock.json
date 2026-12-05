@@ -19,9 +19,9 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "birdland",
-    "rev": "6d3bc85622e8418b965f45a0aaaa89b61df967e8",
-    "narHash": "sha256-RJzbylMg/SHxW6F+Ca5m0O6PB03T9d4etDB2WYIHNOM=",
-    "lastModified": 1796350917,
+    "rev": "bbda02e6cb60f708d12b4cd3aff37fe97b4b0a20",
+    "narHash": "sha256-iMnYhkO00oCZhKkBXYo30+qKQspa7xO5JNjrsFR0K9c=",
+    "lastModified": 1796463287,
     "public": true
   },
   "devfmt": {
@@ -72,9 +72,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "02c2b5b48355961ddce5bb2b7d5dd1a56449ed65",
-    "narHash": "sha256-3bA0YD6HvigPzB3zsjIM2Q7KxflxFDV/+CqQG3n7F08=",
-    "lastModified": 1796214477,
+    "rev": "64ac961a07ffd23b52f06ae9f6e6fc84dad7906e",
+    "narHash": "sha256-ZFSdGT2a6iMRkmZY7tVc6Tuxuh2+udijk/COzwU+9Uo=",
+    "lastModified": 1796369363,
     "public": true
   },
   "nixpkgs-kernel": {
@@ -99,18 +99,18 @@
     "type": "github",
     "owner": "red-oxide",
     "repo": "pressbox",
-    "rev": "4029605913574c7a30aaf69a3cb6b9ef663e1aa3",
-    "narHash": "sha256-pr8n6bhrlHJtOEK0ekbR6jUkZlDZeXvFiXHvxs/PWxw=",
-    "lastModified": 1796350135,
+    "rev": "b31c9d4c5e29568d22f4af0c6784f65f5f58133f",
+    "narHash": "sha256-nERNFrZB3MQvVaJ87/guQk5/rYcHKvF2VtXUFGpr33M=",
+    "lastModified": 1796462428,
     "public": true
   },
   "rebar": {
     "type": "github",
     "owner": "red-oxide",
     "repo": "rebar",
-    "rev": "e07971cdd25c658c48424206152023e93e7051e5",
-    "narHash": "sha256-1Ro9ZsNpgsKQ11LHC/Znweh/yezoCc/tQXo4gr612Pg=",
-    "lastModified": 1796337220,
+    "rev": "81893eb2702e6b90420dfd9ddf308b0312b5dd1a",
+    "narHash": "sha256-GQ1RQ1W1XrXkDwzH1FP2Uj+8Ze7B5K3xJ/0yTg/D9Ig=",
+    "lastModified": 1796446539,
     "public": true
   },
   "sops-nix": {
